@@ -29,7 +29,6 @@ Many users find it hard to manage daily tasks and track progress. This app allow
 - Your tasks and progress are saved automatically in your browser.
 
 ## Screenshots
-*(Add screenshots of the app UI here)*
 
 ## License
 This project is open source and available under the MIT License.
