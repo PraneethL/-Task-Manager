@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Modern Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h1 class="app-title">TaskFlow</h1>
+                </div>
+                
+                <div class="header-controls">
+                    <div class="progress-section">
+                        <div class="progress-info">
+                            <span class="progress-label">Overall Progress</span>
+                            <span class="progress-text" id="progressText">0% Complete</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="overallProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('tasks')">
+                <i class="fas fa-list-check"></i>
+                <span>Tasks</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('dashboard')">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('analytics')">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </button>
+        </nav>
+
+        <!-- Tasks Tab -->
+        <div id="tasksTab" class="tab-content active">
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Task</h2>
+                    <button class="collapse-btn" id="collapseAddTask">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                
+                <form class="task-form" id="taskForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Assignee</label>
+                            <input type="text" id="assigneeName" class="form-control" placeholder="Enter assignee name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Priority</label>
+                            <select id="taskPriority" class="form-control" required>
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select id="taskCategory" class="form-control" required>
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Design">Design</option>
+                                <option value="Development">Development</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Research">Research</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" id="taskDeadline" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">Task Description</label>
+                        <textarea id="taskDescription" class="form-control" placeholder="Enter task description..." rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="form-label">Notes (Optional)</label>
+                        <textarea id="taskNotes" class="form-control" placeholder="Add any additional notes..." rows="2"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary submit-btn">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Filters Section -->
+            <section class="filters-section">
+                <div class="filters-container">
+                    <div class="search-group">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="taskSearch" class="search-input" placeholder="Search tasks...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="assigneeFilter" class="filter-select">
+                            <option value="all">All Assignees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="overdue">Overdue</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="priorityFilter" class="filter-select">
+                            <option value="all">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Design">Design</option>
+                            <option value="Development">Development</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Research">Research</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tasks"></i> Tasks</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="tasks-container grid-view" id="tasksContainer">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboardTab" class="tab-content">
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Dashboard Overview</h2>
+                    <div class="dashboard-controls">
+                        <input type="text" id="assigneeSearch" class="search-input" placeholder="Search assignees...">
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalAssignees">0</h3>
+                            <p>Total Assignees</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="overdueTasks">0</h3>
+                            <p>Overdue</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="assignee-list" id="assigneeList">
+                    <!-- Assignee cards will be rendered here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analyticsTab" class="tab-content">
+            <section class="analytics-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Analytics & Insights</h2>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Task Completion Trend</h3>
+                        <div class="trend-indicator">
+                            <span class="trend-value" id="completionTrend">↗ 15%</span>
+                            <span class="trend-label">vs last period</span>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Average Completion Time</h3>
+                        <div class="metric-value" id="avgCompletionTime">2.5 days</div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Most Productive Assignee</h3>
+                        <div class="metric-value" id="topPerformer">-</div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Tasks by Priority</h3>
+                        <div class="priority-breakdown" id="priorityBreakdown">
+                            <!-- Priority breakdown will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal hidden" id="taskModal">
+        <div class="modal-overlay" onclick="closeTaskModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Details</h3>
+                <button class="modal-close" onclick="closeTaskModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <!-- Task details will be rendered here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
